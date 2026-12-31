@@ -25,22 +25,26 @@
 </div>
 
 <!-- HERO SECTION -->
-<header class="hero">
+<header class="hero-cine">
+  <img class="hero-poster" src="imagens/hero-vitrine.jpg" alt="" aria-hidden="true">
+  <video id="hero-video" autoplay muted loop playsinline poster="imagens/hero-vitrine.jpg" aria-hidden="true">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
   <div class="wrap">
-    <div class="hero-content">
-      <div class="logo-card" style="margin-bottom:16px"><img src="imagens/logo-byte-vendas.jpg" alt="Logo Personalizados Byte Vendas"></div>
-      <div class="hero-badge">Jacupiranga/SP · Envio para todo o Brasil</div>
-      <h1>Sua ideia em cada detalhe.
-        <span class="slogan">Camisetas, presentes, Bíblias e papelaria personalizados com alto padrão cinematográfico.</span>
-      </h1>
-      <p class="sub">Escolha seus modelos, configure tamanhos, cores e estampas, e monte seu orçamento completo direto pelo WhatsApp com Anderson ou Débora.</p>
-      <div class="hero-ctas">
-        <a href="#catalogo" class="btn btn-purple">Explorar catálogo</a>
-        <a href="https://wa.me/5512996274097?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" class="btn btn-light">Falar com Anderson ou Débora</a>
-      </div>
+    <div class="logo-card"><img src="imagens/logo-byte-vendas.jpg" alt="Logo Personalizados Byte Vendas"></div>
+    <span class="hero-badge">Jacupiranga/SP · Envio para todo o Brasil</span>
+    <h1>Sua ideia em cada detalhe.
+      <span class="slogan">Camisetas, presentes e papelaria personalizados em Jacupiranga, com envio para todo o Brasil.</span>
+    </h1>
+    <p class="sub">Escolha o modelo, configure cor, tamanhos e arte, e monte seu orçamento pelo WhatsApp com Anderson ou Débora.</p>
+    <div class="hero-ctas">
+      <a href="#catalogo" class="btn btn-light">Explorar catálogo</a>
+      <a href="https://wa.me/5512996274097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" class="btn btn-wa">Falar com Anderson ou Débora</a>
     </div>
-    <div class="hero-photo"><img src="imagens/hero-vitrine.jpg" alt="Vitrine de produtos personalizados da Byte Vendas"></div>
   </div>
+  <button type="button" class="hero-pause" id="hero-pause" aria-label="Pausar movimento do vídeo">Pausar movimento</button>
+  <div class="hero-scroll" aria-hidden="true">Role para ver</div>
 </header>
 
 <!-- EDITORIAL BIBLE RESTORATION SECTION -->
@@ -161,6 +165,30 @@
     var n = parseInt(count.textContent, 10) || 0;
     sub.textContent = n === 0 ? "Nenhum item adicionado" : (n === 1 ? "1 item no pedido" : n + " itens no pedido");
   }).observe(count, {childList:true});
+})();
+</script>
+<script>
+(function(){
+  var v = document.getElementById("hero-video");
+  var btn = document.getElementById("hero-pause");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); btn.textContent = "Reproduzir movimento"; }
+  btn.addEventListener("click", function(){
+    if (v.paused) { v.play(); btn.textContent = "Pausar movimento"; }
+    else { v.pause(); btn.textContent = "Reproduzir movimento"; }
+  });
+  var els = document.querySelectorAll(".editorial-grid, .catalog-head, .cat-section, footer .wrap");
+  els.forEach(function(el){ el.classList.add("reveal"); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold: .12});
+    els.forEach(function(el){ io.observe(el); });
+    new MutationObserver(function(){
+      document.querySelectorAll(".cat-section:not(.reveal)").forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+    }).observe(document.getElementById("catalog"), {childList:true});
+  } else {
+    els.forEach(function(el){ el.classList.add("in"); });
+  }
 })();
 </script>
 </body>
