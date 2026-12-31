@@ -16,7 +16,7 @@
 
 <!-- CINEMATIC INTRO -->
 <div id="cinematic-intro">
-  <video class="intro-logo-video" autoplay muted loop playsinline poster="imagens/logo-simbolo.jpg" aria-label="Logo Personalizados Byte Vendas girando"><source src="logo-girando.mp4" type="video/mp4"></video>
+  <img class="intro-logo-video" src="logo-girando.webp" alt="Logo Personalizados Byte Vendas girando">
   <h2>Personalizados Byte Vendas</h2>
   <p>Sua ideia em cada detalhe. Aperte para entrar na nossa vitrine cinematográfica.</p>
   <button type="button" class="skip-btn btn-entrar" id="enter-site-btn">Entrar e ver o catálogo</button>
@@ -30,7 +30,7 @@
   </video>
   <div class="hero-shade"></div>
   <div class="wrap">
-    <div class="logo-card"><img src="imagens/logo-3d.jpg" alt="Logo Personalizados Byte Vendas"></div>
+    <img class="hero-logo-gira" src="imagens/logo-png.png" alt="Logo Personalizados Byte Vendas">
     <span class="hero-badge">Jacupiranga/SP · Envio para todo o Brasil</span>
     <h1>Sua ideia em cada detalhe.
       <span class="slogan">Camisetas, presentes e papelaria personalizados em Jacupiranga, com envio para todo o Brasil.</span>
@@ -187,6 +187,21 @@
   } else {
     els.forEach(function(el){ el.classList.add("in"); });
   }
+})();
+</script>
+<script>
+(function(){
+  function tocar(){
+    document.querySelectorAll("video[autoplay]").forEach(function(v){
+      v.muted = true; v.setAttribute("muted","");
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    });
+  }
+  tocar();
+  document.addEventListener("DOMContentLoaded", tocar);
+  window.addEventListener("load", tocar);
+  document.addEventListener("touchstart", tocar, {once:true});
+  document.addEventListener("click", tocar, {once:true});
 })();
 </script>
 </body>
