@@ -253,3 +253,29 @@ table.mtable th{color:var(--purple)}
   .hero-scroll{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* ---------- abertura cinematográfica premium ---------- */
+.intro{background:radial-gradient(120% 90% at 50% 38%,#2a1060 0%,#170b2e 52%,#0b0518 100%)}
+.intro .logo-card{background:transparent;box-shadow:none;border-radius:0;padding:0;width:min(320px,72vw)}
+.intro .logo-card img{filter:drop-shadow(0 22px 44px rgba(124,58,237,.55)) brightness(1.14)}
+.intro h2{color:#fff;font-size:clamp(26px,6vw,40px);margin-top:22px}
+.intro p{color:#ddd0ff}
+.intro .btn-light{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;box-shadow:0 14px 34px rgba(124,58,237,.5)}
+
+/* ---------- abertura com logo girando ---------- */
+.intro-logo-video{width:min(300px,70vw);aspect-ratio:9/12;object-fit:cover;border-radius:28px;
+  box-shadow:0 30px 70px rgba(124,58,237,.45);margin:0 auto;display:block}
+.intro .btn-entrar{margin-top:26px;padding:17px 38px;border-radius:999px;font-size:17px;font-weight:800;
+  background:linear-gradient(135deg,#8B5CF6,#5B21B6);color:#fff;border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 40px rgba(124,58,237,.55);letter-spacing:.01em}
+.intro .btn-entrar:active{transform:scale(.98)}
+
+/* ---------- botões do hero refinados ---------- */
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-ctas .btn{padding:15px 28px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .18s ease,box-shadow .18s ease}
+.hero-ctas .btn:active{transform:scale(.97)}
+.hero-ctas .btn-light{background:linear-gradient(135deg,#8B5CF6,#5B21B6);color:#fff;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 36px rgba(124,58,237,.5)}
+.hero-ctas .btn-wa{background:rgba(11,5,24,.45);color:#fff;border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px)}
