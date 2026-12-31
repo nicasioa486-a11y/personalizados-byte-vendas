@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Personalizados Byte Vendas — Sua ideia em cada detalhe</title>
+<meta name="description" content="Camisetas, presentes e papelaria personalizados em Jacupiranga/SP, com envio para todo o Brasil. Monte seu orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/assets/style.css">
+</head>
+<body>
+
+<!-- CINEMATIC INTRO -->
+<div id="cinematic-intro">
+  <div class="intro-logo-box">
+    <img src="imagens/logo-byte-vendas.jpg" alt="Personalizados Byte Vendas">
+  </div>
+  <h2>Personalizados Byte Vendas</h2>
+  <p>Sua ideia em cada detalhe. Aperte para entrar na nossa vitrine cinematográfica.</p>
+  <button type="button" class="skip-btn" id="enter-site-btn">Entrar na Vitrine</button>
+</div>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Jacupiranga / SP · Envio para todo o Brasil</div>
+      <h1>Sua ideia em cada detalhe.
+        <span class="slogan">Camisetas, presentes, Bíblias e papelaria personalizados com alto padrão cinematográfico.</span>
+      </h1>
+      <p class="sub">Escolha seus modelos, configure tamanhos, cores e estampas, e monte seu orçamento completo direto pelo WhatsApp com Anderson ou Débora.</p>
+      <div class="hero-ctas">
+        <a href="#catalogo" class="btn btn-purple">Explorar catálogo</a>
+        <a href="https://wa.me/5512996274097?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" class="btn btn-light">Falar com Anderson ou Débora</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- EDITORIAL BIBLE RESTORATION SECTION -->
+<section class="editorial">
+  <div class="wrap">
+    <div class="editorial-grid">
+      <div>
+        <span class="hero-badge" style="background:var(--lilac-soft);color:var(--purple);border-color:var(--line);margin-bottom:14px">📖 Especialidade da Casa</span>
+        <h2>Restauração de Bíblias e Capas Personalizadas</h2>
+        <p>Damos nova vida à sua Bíblia com acabamento impecável. Avaliamos capa, lombada e miolo com todo o cuidado que a Palavra merece.</p>
+        <p><strong>Como funciona:</strong> Envie fotos do estado atual da Bíblia pelo WhatsApp para fazermos a análise técnica e o orçamento personalizado. Trabalhamos com capas de couro, sintético e gravações exclusivas.</p>
+        <a href="#catalogo" class="btn btn-purple" style="margin-top:10px" onclick="setTimeout(()=>{document.querySelector('[data-open=\'biblia-restauracao\']').click()},200)">Ver restauração de Bíblias</a>
+      </div>
+      <div class="bible-card">
+        <img src="imagens/biblia-restauracao.jpg" alt="Restauração de Bíblias — Personalizados Byte Vendas" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG SECTION -->
+<main id="catalogo" class="section-pad">
+  <div class="wrap">
+    <div class="catalog-head">
+      <h2>Catálogo de Produtos</h2>
+      <p>Explore as categorias, encontre exatamente o que precisa e monte seu pedido passo a passo.</p>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="search" class="search" placeholder="Busque por produto, ex.: camiseta, biblia, caneca, agenda..." aria-label="Buscar produtos">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div id="catalog-container"></div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p><strong>Personalizados Byte Vendas</strong> — Sua ideia em cada detalhe<br>
+    Atendimento com Anderson ou Débora · Jacupiranga/SP · Envio para todo o Brasil<br>
+    WhatsApp: <a href="https://wa.me/5512996274097" target="_blank" rel="noopener">(12) 99627-4097</a> · Instagram: <a href="https://www.instagram.com/personalizados_byte_vendas/" target="_blank" rel="noopener">@personalizados_byte_vendas</a></p>
+  </div>
+</footer>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <div class="cart-info">
+    <div class="cart-count-badge" id="cart-count">0</div>
+    <div>
+      <div class="cart-title">Meu pedido</div>
+      <div class="cart-sub" id="cart-sub-text">Nenhum item adicionado</div>
+    </div>
+  </div>
+  <button type="button" class="btn btn-purple" id="open-cart-btn" style="padding:12px 20px;min-height:46px;font-size:15px">Ver pedido &amp; Orçamento</button>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5512996274097?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" class="float-wa" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCRIM -->
+<div class="scrim" id="scrim"></div>
+
+<!-- PRODUCT SHEET -->
+<div class="sheet" id="sheet-product" hidden>
+  <div class="sheet-head">
+    <div>
+      <h3 id="ps-title">Produto</h3>
+      <div class="sub" id="ps-sub">Descrição</div>
+    </div>
+    <button type="button" class="close-btn" data-close aria-label="Fechar">×</button>
+  </div>
+  <div class="sheet-body" id="ps-body"></div>
+  <div class="sheet-foot">
+    <div class="error" id="ps-error"></div>
+    <button type="button" class="btn btn-purple" id="ps-add-btn">Adicionar ao pedido</button>
+  </div>
+</div>
+
+<!-- CART SHEET -->
+<div class="sheet" id="sheet-cart" hidden>
+  <div class="sheet-head">
+    <div>
+      <h3>Meu Pedido &amp; Orçamento</h3>
+      <div class="sub">Confira seus itens e envie para o WhatsApp da loja.</div>
+    </div>
+    <button type="button" class="close-btn" data-close aria-label="Fechar">×</button>
+  </div>
+  <div class="sheet-body" id="cart-body"></div>
+  <div class="sheet-foot" id="cart-foot"></div>
+</div>
+
+<!-- LOAD DATA & APP -->
+<script src="site/assets/dados.js"></script>
+<script src="site/assets/app.js"></script>
+</body>
+</html>
