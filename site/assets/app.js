@@ -33,7 +33,8 @@ chipsEl.addEventListener("click",function(e){
   chipsEl.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
   renderCatalog();
 });
-$("#search").addEventListener("input",function(e){ state.query = e.target.value.trim().toLowerCase(); renderCatalog(); });
+function normTxt(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+$("#search").addEventListener("input",function(e){ state.query = normTxt(e.target.value.trim()); renderCatalog(); });
 
 function metaLine(p){
   if(p.meta) return p.meta;
@@ -57,7 +58,7 @@ function renderCatalog(){
   CATEGORIES.slice(1).forEach(function(cat){
     if(state.cat!=="todos" && state.cat!==cat.id) return;
     var items = PRODUCTS.filter(function(p){
-      return p.cat===cat.id && (!q || (p.name+" "+p.desc).toLowerCase().indexOf(q)>-1);
+      return p.cat===cat.id && (!q || normTxt(p.name+" "+p.desc).indexOf(q)>-1);
     });
     if(!items.length) return;
     any = true;
